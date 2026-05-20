@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, render_template
 
 from database.database import db
 from routes.student_routes import student_bp
@@ -20,8 +20,7 @@ with app.app_context():
 
 @app.route("/")
 def home():
-    return "API funcionando"
-
+    return render_template("index.html")
 
 if __name__ == "__main__":
     app.run(debug=True)
